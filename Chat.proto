@@ -60,6 +60,7 @@ message ChatHistoryRequest {
   int64 beforeMessageId = 3;
   int32 limit = 4;
   string targetAccount = 5;
+  bool syncConversations = 6;
 }
 
 message ChatHistoryResponse {
@@ -69,6 +70,17 @@ message ChatHistoryResponse {
   int64 targetPlayerId = 4;
   string targetAccount = 5;
   string error = 6;
+  repeated ChatConversationInfo conversations = 7;
+  bool conversationSnapshot = 8;
+}
+
+message ChatConversationInfo {
+  ChatChannelType channelType = 1;
+  int64 conversationId = 2;
+  int64 targetPlayerId = 3;
+  string name = 4;
+  ChatMessage latestMessage = 5;
+  int64 latestIncomingMessageId = 6;
 }
 
 message ChatReportRequest {

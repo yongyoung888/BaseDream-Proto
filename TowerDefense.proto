@@ -28,10 +28,12 @@ message TowerDefenseLayout {
     int64 revision = 2;
     repeated TowerDefensePlacement placements = 3;
     int64 updatedAt = 4;
+    int32 villageId = 5;
 }
 
 message TowerDefenseLayoutGetRequest {
     int64 playerId = 1;
+    int32 villageId = 2;
 }
 
 message TowerDefenseLayoutGetResponse {
@@ -43,6 +45,7 @@ message TowerDefenseLayoutGetResponse {
 message TowerDefenseLayoutSaveRequest {
     int64 playerId = 1;
     repeated TowerDefensePlacement placements = 2;
+    int32 villageId = 3;
 }
 
 message TowerDefenseLayoutSaveResponse {
@@ -67,6 +70,7 @@ message TowerBattleStartResponse {
     string error = 8;
     int32 pveCastleId = 9;
     int32 stamina = 10;
+    string defenderName = 11;
 }
 
 message TowerBattleArriveRequest {

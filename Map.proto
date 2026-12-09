@@ -81,6 +81,8 @@ message WorldVillageInfo {
     int64 ownerId = 9;
     bool ownedByViewer = 10;
     bool attackable = 11;
+    string ownerName = 12;
+    int64 protectedUntil = 13;
 }
 message WorldTerritoryPoint {
     int32 posX = 1;
@@ -99,6 +101,16 @@ message WorldViewportResponse {
     int64 nextVillageRefreshAt = 4;
     int64 nextResourceRefreshAt = 5;
     repeated WorldTerritoryInfo territories = 6;
+    WorldCycleState cycle = 7;
+    repeated WorldVillageInfo minimapVillages = 8;
+}
+
+message WorldCycleState {
+    bool contest = 1;
+    int64 phaseEndAt = 2;
+    int64 cycleStartAt = 3;
+    int32 contestSeconds = 4;
+    int32 peaceSeconds = 5;
 }
 
 message WorldResourceGatherRequest {

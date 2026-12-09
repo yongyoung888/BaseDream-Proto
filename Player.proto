@@ -33,6 +33,8 @@ message PlayerSyncResponse{
 
 //玩家信息
 message PlayerInfo{
+    repeated int32 deploymentRockCells = 16; // stable cell id = z * 9 + x + 4
+    int32 deploymentRockVersion = 17; // 0 = unavailable; 1 = initialized, including empty
     int64 playerId                          = 1; //玩家id
     int32 level                             = 2; //等级
     int64 exp                               = 3; //经验

@@ -20,6 +20,7 @@ message OwnedHeroInfo {
     int32 upgradeShards = 12;
     int32 skillUpgradeShards = 13;
     int32 maxSkillLevel = 14;
+    int32 garrisonVillageId = 15;
 }
 
 message WanderingHeroInfo {
