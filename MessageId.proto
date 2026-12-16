@@ -135,6 +135,8 @@ enum MID{
   CropHarvestReq = 100930;
   CropHarvestRes = 100931;
   
+  ClearRockReq = 200102;
+  ClearRockRes = 200103;
   SlotSetReq = 200100; //鍦版牸璁剧疆淇℃伅
   SlotSetRes = 200101; //鍦版牸璁剧疆淇℃伅杩斿洖
 }

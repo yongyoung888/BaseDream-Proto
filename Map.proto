@@ -133,6 +133,18 @@ message WorldResourceGatherResponse {
     int32 rewardSeedCropId = 12;
     int32 rewardSeedCount = 13;
     int32 totalSeedCount = 14;
+    int32 rewardBlastPacks = 15;
+    int32 totalBlastPacks = 16;
+}
+
+message ClearRockRequest {
+    optional int32 cell = 1;
+}
+message ClearRockResponse {
+    int32 cell = 1;
+    bool success = 2;
+    int32 totalBlastPacks = 3;
+    bool cleared = 4;
 }
 
 message GameStartRequest{
@@ -226,6 +238,10 @@ message GameOverResponse{
 
 // 塔防地格信息
 message SlotInfo{
+    int64 upgradeStartedAt = 8;
+    int64 upgradeEndsAt = 9;
+    int32 helicopterLevel = 10;
+    int32 airDefenseLevel = 11;
 	int32 level = 5; // building level
 	string instanceId = 6; // stable building instance id
 	int64 attributeValue = 7; // effective configured building attribute
@@ -236,7 +252,9 @@ message SlotInfo{
 }
 
 // 塔防地块信息
+// 1 place, 2 remove, 3 upgrade, 4 move, 5 speed up, 6 refresh, 7 helicopter, 8 air defense
 message SlotSetRequest{
+    int32 maxDiamonds = 4;
 	int64 playerId = 1;	//玩家id
 	int32 type = 2;   	//操作类型：1、填加，  2、删除
 	SlotInfo info = 3; 	//地块信息
@@ -244,6 +262,7 @@ message SlotSetRequest{
 
 // 塔防地块信息
 message SlotSetResponse{
+    int64 serverTime = 8;
 	bool success = 4;
 	string error = 5;
 	int64 food = 6;
