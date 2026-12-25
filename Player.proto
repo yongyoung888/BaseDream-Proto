@@ -17,6 +17,17 @@ message PlayerInfoResponse{
     int64 userId                            = 1; //用户id
     PlayerInfo player                       = 2; //玩家信息
     int64 serverTime                        = 3; // authoritative clock for crop growth
+    bool openingBattlePending = 5;
+    optional int32 cityGuideMask = 4; // absent on older servers
+}
+
+// Dismissed tips only. Never use for quest completion or rewards.
+message CityGuideRequest {
+    int32 mask = 1;
+}
+message CityGuideResponse {
+    int64 playerId = 1;
+    int32 mask = 2;
 }
 
 //玩家离线请求 （网关请求）

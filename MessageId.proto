@@ -87,6 +87,8 @@ enum MID{
   RankRes = 100219; //排行榜返回
   VillageAttackReq = 100220; // PVE村庄攻击请求
   VillageAttackRes = 100221; // PVE村庄攻击结算
+  CityGuideReq = 100222;
+  CityGuideRes = 100223;
 
   //瑙掕壊妯″潡100300-100400
   ItemListReq = 100300;  //閬撳叿鍒楄〃

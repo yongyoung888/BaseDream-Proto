@@ -12,10 +12,17 @@ message LoginRequest{
     string account                          = 1; //账号
     string password                         = 2; //密码
     string idToken                          = 3; //idToken
+    bool requestSession = 4;
+    int64 sessionUserId = 5;
+    string sessionToken = 6;
+    bool endSession = 7;
+    int32 clientRevision = 8; // 0 = legacy client
 }
 //登录|注册
 message LoginResponse{
     int64 userId                            = 1; //用户id
+    string sessionToken = 2;
+    int32 minimumClientRevision = 3; // nonzero only on update rejection
 }
 
 //心跳消息

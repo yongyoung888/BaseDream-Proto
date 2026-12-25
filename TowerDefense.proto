@@ -57,6 +57,9 @@ message TowerDefenseLayoutSaveResponse {
 message TowerBattleStartRequest {
     int64 defenderPlayerId = 1;
     int32 pveCastleId = 2;
+    int32 battleRulesVersion = 3;
+    bool openingBattle = 5;
+    bool recoverResults = 4;
 }
 
 message TowerBattleStartResponse {
@@ -73,11 +76,33 @@ message TowerBattleStartResponse {
     string defenderName = 11;
     int32 helicopterLevel = 12;
     int32 airDefenseLevel = 13;
+    // Row-major 9 x 7 board, troop type 0..5, including cells underneath rocks.
+    bool openingBattle = 15;
+    repeated int32 deploymentTypes = 14;
+}
+
+message ReplayMove {
+    int32 cell = 1;
+    int32 selectedMs = 2;
+    repeated sint32 path = 3; // x,z pairs in centi-units
+}
+
+message ReplayInputs {
+    repeated ReplayMove moves = 1;
+    repeated int32 admissions = 2; // cell, elapsed ms pairs in queue order
 }
 
 message TowerBattleArriveRequest {
+    ReplayInputs replayInputs = 7; // Visual history only, never an arrival or squad registration.
     string battleId = 1;
+    // For arrivals use deployment cell + 1. Zero means a squad registration or an airstrike.
     int64 soldierSequence = 2;
+    repeated int32 squadCells = 3;
+    bool airstrike = 4;
+    // v4 registration includes the successful tap order and actual queue arrival order.
+    // These can differ when a later soldier has a shorter route.
+    repeated int32 selectedCells = 5;
+    repeated int32 queuedCells = 6;
 }
 
 message TowerBattleArriveResponse {
@@ -96,13 +121,30 @@ message TowerBattleArriveResponse {
     int64 totalFood = 13;
     int32 totalPeople = 14;
     bool territoryUnlocked = 15;
+    // Echo the ordered squad or the individual arrival, including rejected requests.
+    int64 soldierSequence = 16;
+    repeated int32 squadCells = 17;
+    bool airstrike = 18;
+    int64 airstrikeAt = 19;
+    int32 targetX = 20;
+    int32 targetZ = 21;
+    int32 stunSeconds = 22;
+    int64 serverTime = 23;
+    // v5 sends the original registration time again when an acknowledgement is lost.
+    int64 squadRegisteredAt = 24;
 }
 
 message TowerBattleFinishRequest {
     string battleId = 1;
+    // Recovery always leaves battleId empty. Never finish a live match during sign-in.
+    bool recoverResult = 2;
+    string acknowledgeResultId = 3;
 }
 
 message TowerBattleFinishResponse {
+    int64 recoveryPlayerId = 16;
+    int64 retryAfterMs = 17;
+    string acknowledgedResultId = 18;
     bool success = 1;
     string battleId = 2;
     int32 arrivedCount = 3;

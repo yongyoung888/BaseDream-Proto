@@ -6,6 +6,7 @@ option java_outer_classname = "MailProto";
 option go_package = "message";
 
 import "Item.proto";
+import "TowerDefense.proto";
 
 message MailAttachment { int32 configId = 1; int64 count = 2; }
 message MailInfo {
@@ -20,6 +21,7 @@ message MailInfo {
   bool read = 9;
   bool claimed = 10;
   bool system = 11;
+  BattleMailReport report = 12;
 }
 message MailListRequest {}
 message MailListResponse { repeated MailInfo mails = 1; }
@@ -31,10 +33,54 @@ message MailSendRequest {
   string receiverAccount = 5;
 }
 message MailSendResponse { bool success = 1; string error = 2; MailInfo mail = 3; }
-message MailReadRequest { int64 mailId = 1; }
-message MailReadResponse { bool success = 1; string error = 2; int64 mailId = 3; }
+message MailReadRequest { int64 mailId = 1; bool loadReplay = 2; }
+message MailReadResponse { bool success = 1; string error = 2; int64 mailId = 3; MailReplay replay = 4; bool replayRequested = 5; }
 message MailClaimRequest { int64 mailId = 1; }
 message MailClaimResponse { bool success = 1; string error = 2; int64 mailId = 3; repeated ItemInfo items = 4; }
 message MailDeleteRequest { int64 mailId = 1; }
 message MailDeleteResponse { bool success = 1; string error = 2; int64 mailId = 3; }
 message MailPushResponse { MailInfo mail = 1; }
+
+message BattleMailReport {
+  int64 attacker = 1;
+  int64 defender = 2;
+  bool attackerWon = 3;
+  int32 arrived = 4;
+  int32 required = 5;
+  int32 village = 6;
+  int64 food = 7;
+  int32 people = 8;
+  int32 heroes = 9;
+  string attackerName = 10;
+  string defenderName = 11;
+}
+message ReplayTrack {
+  int32 cell = 1;
+  int32 unitType = 2;
+  repeated sint32 points = 3; // triples: elapsed ms, x and z in centi-units
+  bool arrived = 4;
+  bool killed = 5;
+}
+message ReplayShot {
+  int32 hero = 1;
+  int32 cell = 2;
+  int32 fired = 3;
+  int32 impact = 4;
+}
+message MailReplay {
+  ReplayInputs inputs = 14;
+  repeated int32 legacyQueue = 15;
+  repeated sint32 road = 1; // x,z pairs in centi-units
+  repeated sint32 defenders = 2; // x,z pairs in centi-units
+  repeated ReplayTrack troops = 3;
+  repeated ReplayShot shots = 4;
+  int32 duration = 5;
+  int32 stunnedHero = 6;
+  int32 stunStart = 7;
+  int32 stunEnd = 8;
+  repeated int32 heroConfigs = 9;
+  repeated TowerDefensePlacement layout = 10;
+  repeated int32 deployment = 11;
+  repeated int32 rocks = 12; // Initial deployment obstacles, before the first squad
+  map<int32, int32> rockClearedMs = 13; // Original cell -> elapsed milliseconds
+}
