@@ -23,12 +23,19 @@ message TowerDefensePlacement {
     int32 heroAttack = 7;
 }
 
+message RoadPaidCell {
+    int32 posX = 1;
+    int32 posZ = 2;
+    int32 paidStone = 3;
+}
+
 message TowerDefenseLayout {
     int64 ownerPlayerId = 1;
     int64 revision = 2;
     repeated TowerDefensePlacement placements = 3;
     int64 updatedAt = 4;
     int32 villageId = 5;
+    repeated RoadPaidCell paidRoadCells = 6;
 }
 
 message TowerDefenseLayoutGetRequest {
@@ -40,18 +47,25 @@ message TowerDefenseLayoutGetResponse {
     bool success = 1;
     TowerDefenseLayout layout = 2;
     string error = 3;
+    optional int64 totalStone = 4;
+    int32 roadStonePrice = 5;
 }
 
 message TowerDefenseLayoutSaveRequest {
     int64 playerId = 1;
     repeated TowerDefensePlacement placements = 2;
     int32 villageId = 3;
+    optional int64 expectedRevision = 4;
 }
 
 message TowerDefenseLayoutSaveResponse {
     bool success = 1;
     TowerDefenseLayout layout = 2;
     string error = 3;
+    optional int64 totalStone = 4;
+    int64 chargedStone = 5;
+    int64 refundedStone = 6;
+    int32 roadStonePrice = 7;
 }
 
 message TowerBattleStartRequest {
@@ -99,6 +113,9 @@ message TowerBattleArriveRequest {
     int64 soldierSequence = 2;
     repeated int32 squadCells = 3;
     bool airstrike = 4;
+    int32 sortie = 8;
+    int32 targetX = 9;
+    int32 targetZ = 10;
     // v4 registration includes the successful tap order and actual queue arrival order.
     // These can differ when a later soldier has a shorter route.
     repeated int32 selectedCells = 5;
@@ -125,6 +142,7 @@ message TowerBattleArriveResponse {
     int64 soldierSequence = 16;
     repeated int32 squadCells = 17;
     bool airstrike = 18;
+    int32 sortie = 25;
     int64 airstrikeAt = 19;
     int32 targetX = 20;
     int32 targetZ = 21;

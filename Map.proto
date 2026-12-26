@@ -51,12 +51,15 @@ message WorldTileInfo {
     int64 ownerId = 5;
     int64 food = 6;
     WorldResourceType resourceType = 7;
+    int64 stone = 8;
 }
 
 enum WorldResourceType {
     WORLD_RESOURCE_UNSPECIFIED = 0;
     WORLD_RESOURCE_FOOD = 1;
     WORLD_RESOURCE_STAMINA = 2;
+    WORLD_RESOURCE_STONE = 3;
+    WORLD_RESOURCE_HIDDEN_STONE = 4;
 }
 message WorldBlockInfo {
     int32 blockX = 1;
@@ -135,6 +138,8 @@ message WorldResourceGatherResponse {
     int32 totalSeedCount = 14;
     int32 rewardBlastPacks = 15;
     int32 totalBlastPacks = 16;
+    int64 rewardStone = 17;
+    optional int64 totalStone = 18;
 }
 
 message ClearRockRequest {

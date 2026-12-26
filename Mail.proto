@@ -67,7 +67,13 @@ message ReplayShot {
   int32 fired = 3;
   int32 impact = 4;
 }
+message ReplayStrike {
+  int32 hero = 1;
+  int32 impactMs = 2;
+}
+
 message MailReplay {
+  repeated ReplayStrike strikes = 16;
   ReplayInputs inputs = 14;
   repeated int32 legacyQueue = 15;
   repeated sint32 road = 1; // x,z pairs in centi-units

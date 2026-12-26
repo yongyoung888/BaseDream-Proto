@@ -19,15 +19,22 @@ message PlayerInfoResponse{
     int64 serverTime                        = 3; // authoritative clock for crop growth
     bool openingBattlePending = 5;
     optional int32 cityGuideMask = 4; // absent on older servers
+    int32 dailyDay = 6; // UTC epoch day
+    int32 dailyMask = 7; // advisory progress only, never authorizes rewards
 }
 
-// Dismissed tips only. Never use for quest completion or rewards.
+// dailyMask bits 0..7 track actions, bits 8..15 select today's four goals.
+// Permanent tips and daily guidance have independent masks. No rewards.
 message CityGuideRequest {
     int32 mask = 1;
+    int32 dailyDay = 2;
+    int32 dailyMask = 3;
 }
 message CityGuideResponse {
     int64 playerId = 1;
     int32 mask = 2;
+    int32 dailyDay = 3;
+    int32 dailyMask = 4;
 }
 
 //玩家离线请求 （网关请求）
@@ -45,6 +52,7 @@ message PlayerSyncResponse{
 //玩家信息
 message PlayerInfo{
     int32 blastPacks = 18;
+    optional int64 stone = 19;
     repeated int32 deploymentRockCells = 16; // stable cell id = z * 9 + x + 4
     int32 deploymentRockVersion = 17; // 0 = unavailable; 1 = initialized, including empty
     int64 playerId                          = 1; //玩家id

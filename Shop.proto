@@ -24,6 +24,8 @@ message ShopRechargeResponse {
 }
 
 message ShopBuyRequest {
+    string requestId = 2;
+    optional int64 requestCreatedAt = 3;
     int32 productId = 1;
 }
 
@@ -35,4 +37,8 @@ message ShopBuyResponse {
     string error = 5;
     int32 rewardCropId = 6;
     int32 seedCount = 7;
+    optional int64 totalStone = 8;
+    int64 rewardStone = 9;
+    optional int64 totalFood = 10;
+    bool duplicate = 11;
 }
